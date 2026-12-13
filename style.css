@@ -200,7 +200,7 @@ cite { font-weight: 600; font-style: normal; color: var(--navy); margin-right: 4
   list-style: none;
 }
 summary::-webkit-details-marker { display: none }
-summary::before { content: "+"; font-size: 1.5rem; font-weight: 400 }
+.more summary::before { content: "+"; font-size: 1.5rem; font-weight: 400 }
 .more[open] summary::before { content: "−" }
 .more[open] summary { margin-bottom: 18px }
 .more:not([open]) summary span:last-child, .more[open] summary span:first-child { display: none }
@@ -357,6 +357,40 @@ figcaption a { color: var(--accent); font-weight: 600 }
 
 .stories .syndication { color: #92dbff; text-decoration: underline; text-underline-offset: .22em; text-decoration-color: #4687a4 }
 .stories .syndication:hover { color: #71eee4 }
+.cv-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0 7%; align-items: start; padding-bottom: 34px; position: relative }
+.cv-extra { border-top: 1px solid #cfdeeb; padding: 0; min-width: 0 }
+.cv-extra summary {
+  display: flex; align-items: center; gap: 12px; list-style: none; cursor: pointer;
+  color: var(--navy); font-weight: 600; font-size: 1.06rem; padding: 16px 0;
+}
+.cv-extra summary:hover { color: var(--accent) }
+.cv-extra :is(.expand,.collapse) { margin-left:auto; color:var(--accent); font-size:.9rem; white-space: nowrap }
+.cv-extra[open] .expand, .cv-extra:not([open]) .collapse { display:none }
+.cv-extra summary::after { content:""; border: solid var(--accent); border-width:0 1.8px 1.8px 0; width:7px; height:7px; transform:rotate(45deg); margin:-4px 4px 0 0 }
+.cv-extra[open] summary::after { transform:rotate(225deg); margin-top:4px }
+.cv-extra .notes { margin:0 0 15px; padding-left:1.2em; line-height:1.65 }
+.cv-extra .notes li+li { margin-top:8px }
+.cv-extra dl div { display:grid; grid-template-columns:85px 1fr; gap:10px; padding-block:15px; border-top:1px solid var(--line) }
+.cv-extra dd { line-height:1.62 }
+.cv-extra dd strong { margin-bottom:3px }
+.research-more { margin-top:34px }
+.research-more dl { display:grid; grid-template-columns:1fr 1fr; column-gap:6% }
+.cv-stats { color:var(--ink); text-align:center; margin:5px 0 22px; font-size:.94rem }
+.record dd strong { margin-bottom:4px }
+.record dl[data-group=education] dd { line-height:1.75 }
+@media(max-width:935px) {
+  .cv-extra dl div { display:block }
+  .cv-extra summary { font-size:.99rem; gap:8px }
+}
+@media(max-width:700px) {
+  .cv-pair,.research-more dl { grid-template-columns:1fr }
+  .cv-pair { padding-bottom:20px }
+  .cv-extra dl div { display:grid; grid-template-columns:74px 1fr }
+  .cv-extra dt {font-size:.9rem}
+  .cv-extra summary { flex-wrap:wrap; row-gap:4px }
+  .cv-extra summary span:first-child { flex:1; min-width:95px }
+  .cv-extra :is(.expand,.collapse) { font-size:.83rem }
+}
 .stories .language { font: 400 .88rem "DM Sans",sans-serif; white-space: nowrap; color: #b2cadf }
 @media (max-width: 535px), (min-width: 936px) and (max-width: 1020px) {
   .bar .button span { display: none }
