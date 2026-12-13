@@ -2,6 +2,12 @@ const menu = document.querySelector("nav");
 const toggle = document.querySelector(".toggle");
 const anchors = [...menu.querySelectorAll("a")];
 const sections = anchors.map(link => document.querySelector(link.hash));
+const languages = document.querySelectorAll(".languages a");
+
+// Carry the current section across translations, including when opening a new tab.
+for (const link of languages) {
+  if (location.protocol === "file:") link.href += "index.html";
+}
 
 function showMenu(open) {
   menu.classList.toggle("open", open);
@@ -28,6 +34,10 @@ function highlightSection() {
     if (section.getBoundingClientRect().top <= window.innerHeight * 0.3) current = index;
   });
   if (atEnd) current = sections.length - 1;
+  const hash = current ? anchors[current].hash : "";
+  for (const link of languages) {
+    if (link.hash !== hash) link.hash = hash;
+  }
   anchors.forEach((anchor, index) => {
     if (index === current) anchor.setAttribute("aria-current", "location");
     else anchor.removeAttribute("aria-current");
@@ -82,7 +92,9 @@ if (location.protocol === "file:") {
   cv.removeAttribute("download");
   cv.target = "_blank";
   cv.rel = "noopener";
-  cv.lastChild.textContent = "View CV";
+  const label = document.querySelector("footer .button").textContent.trim();
+  cv.querySelector("span").textContent = label;
+  cv.setAttribute("aria-label", label);
 }
 
 // Linked figure previews still open their original images without JavaScript.
