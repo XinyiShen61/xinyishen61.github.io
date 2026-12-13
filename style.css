@@ -154,6 +154,14 @@ h3 { font-size: 1.53rem; letter-spacing: -.035em; line-height: 1.28 }
 }
 .stability { background: #122c47 url("assets/hyperspectral.png") center / cover no-repeat }
 .topics article p { margin-top: 10px; line-height: 1.68 }
+.publication-heading { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; margin-bottom: 30px }
+.publication-heading h2 { margin: 0 }
+.scholar { display: inline-flex; align-items: center; gap: 8px; color: var(--accent); font-weight: 600; min-height: 44px }
+.scholar .icon:last-child { width: .88em; height: .88em }
+.scholar:hover { text-decoration: underline; text-underline-offset: .22em }
+@media (max-width: 700px) {
+  .publication-heading { margin-bottom: 12px; row-gap: 3px }
+}
 .paper {
   display: grid;
   grid-template-columns: clamp(158px,16vw,204px) 1fr auto;
