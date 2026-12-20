@@ -207,6 +207,8 @@ summary::-webkit-details-marker { display: none }
 .record { display: grid; grid-template-columns: 1fr 1fr; gap: 8% }
 .record dl div { display: grid; grid-template-columns: 85px 1fr; gap: 10px; padding: 16px 0; border-top: 1px solid #d5e0eb }
 dd strong { display: block; font-weight: 600; font-size: 1.1rem; letter-spacing: -.016em; color: var(--navy) }
+#honors dd strong a::after { content: "\00a0↗"; font: .95em Arial,sans-serif; color: var(--accent) }
+#honors dd strong a:is(:hover,:focus-visible) { text-decoration: underline; text-underline-offset: .18em }
 .education { margin-top: 46px }
 footer { background: var(--navy); color: #e3ecf6 }
 footer h2, footer .links, footer a:hover { color: white }
